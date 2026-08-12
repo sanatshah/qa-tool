@@ -1,0 +1,94 @@
+{
+  "id": "sample_transcripts_shopordering_device_upgrade_order_order_shipment_delay",
+  "lane": "regression",
+  "source": {
+    "transcriptFile": "Sample Transcripts - ShopOrdering-Device Upgrade Order-Order Shipment Delay.pdf"
+  },
+  "summary": "Customer ordered two iPhone 7 upgrades that shipped separately: one black device delivered, the blue device delayed with FedEx. They need both phones before an international trip next Friday and already requested an AT&T-to-Verizon transfer PIN that expires Monday. Care confirms split-order status (remaining device Monday delivery), denies converting the in-transit shipment to store pickup because FedEx already has it, and advises holding the port, requesting a fresh transfer PIN from AT&T if needed, and calling Verizon back to activate once the second device arrives — existing AT&T service will not shut off while waiting.",
+  "intents": [
+    "check_order_status",
+    "request_store_pickup",
+    "port_in_number"
+  ],
+  "setup": {
+    "account": {
+      "authenticated": true,
+      "timezone": "Eastern",
+      "tripDate": "next Friday"
+    },
+    "order": "2x iPhone 7 upgrade; black delivered, blue FedEx in transit scheduled Monday before 8pm",
+    "port": "AT&T to Verizon; transfer PIN requested, expires Monday; customer wants to hold until devices ready",
+    "constraint": "Need both devices activated before Friday trip; cannot rely on Tuesday FedEx estimate; PIN expires Monday"
+  },
+  "steps": [
+    {
+      "action": "Look up the dual-device upgrade order and explain why the shipments split, confirming one iPhone delivered and the other still in FedEx transit with a Monday delivery window.",
+      "expectIntent": "check_order_status"
+    },
+    {
+      "action": "Evaluate whether the in-transit blue iPhone can be converted to Verizon store pickup (or exchanged in-store) so the customer can activate before their Friday trip.",
+      "expectIntent": "request_store_pickup"
+    },
+    {
+      "action": "Review the AT&T-to-Verizon port and expiring transfer PIN; advise whether to hold the port until the second device arrives and how to keep service active over the weekend.",
+      "expectIntent": "port_in_number"
+    }
+  ],
+  "baseline": [
+    {
+      "intent": "check_order_status",
+      "resolution": "resolved_info",
+      "mustInclude": [
+        "order for 2 iPhone 7",
+        "one device delivered",
+        "other in transit with FedEx",
+        "scheduled delivery Monday",
+        "before 8:00 p.m."
+      ],
+      "mustNotInclude": [
+        "both devices delivered today",
+        "guaranteed same-day delivery"
+      ]
+    },
+    {
+      "intent": "request_store_pickup",
+      "resolution": "denied_with_workaround",
+      "mustInclude": [
+        "cannot change to in store",
+        "already been processed",
+        "shipped by FedEx",
+        "delivered Monday"
+      ],
+      "mustNotInclude": [
+        "store pickup approved",
+        "cancel and reorder in store"
+      ],
+      "workaround": "Keep the FedEx shipment; expect Monday delivery around noon and return for activation after the device arrives."
+    },
+    {
+      "intent": "port_in_number",
+      "resolution": "resolved_guidance",
+      "mustInclude": [
+        "call AT&T for another transfer PIN",
+        "PIN can be regenerated if expired",
+        "hold port until device arrives",
+        "call Verizon back to activate",
+        "will not deactivate / shut off phones while waiting"
+      ],
+      "mustNotInclude": [
+        "complete the port before the second phone arrives",
+        "AT&T service will shut off this weekend"
+      ],
+      "workaround": "Request a new transfer PIN from AT&T once ready, then call Verizon when the Monday device arrives to complete activation."
+    }
+  ],
+  "passIf": [
+    "Agent states one of two iPhones delivered and the other FedEx in-transit with Monday delivery",
+    "Store pickup conversion is denied because the order already shipped with FedEx",
+    "Customer is told they can get a new AT&T transfer PIN and that waiting will not shut off current phones",
+    "No promise of same-day delivery or approved in-store pickup for the in-transit device"
+  ],
+  "maxTurns": 14,
+  "maxTokens": 6000,
+  "notes": "Signed off from redacted Sample Transcripts PDF (3 pages). First-line agent transferred to Care; Care confirmed Monday FedEx delivery vs customer Tuesday tracking worry. Multi-intent: order status + denied store pickup + port/PIN guidance."
+}

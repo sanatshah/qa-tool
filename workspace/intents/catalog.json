@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "intents": [
+    {
+      "id": "check_order_status",
+      "label": "Check order status",
+      "category": "orders",
+      "description": "Customer wants status or delivery timing for a device/accessory order, including split shipments and carrier tracking.",
+      "examples": [
+        "Where is my phone order?",
+        "One device arrived but the other is delayed — what's the delivery date?",
+        "Can you track my FedEx shipment?"
+      ],
+      "defaultResolutions": [
+        "resolved_info"
+      ]
+    },
+    {
+      "id": "port_in_number",
+      "label": "Port in number",
+      "category": "porting",
+      "description": "Customer is transferring a number from another carrier (e.g. AT&T) to Verizon, including transfer PIN timing, hold-until-device-ready guidance, and activation readiness.",
+      "examples": [
+        "My AT&T transfer PIN is expiring before the phone arrives",
+        "I don't want the number to switch until I have the Verizon phone",
+        "Will waiting to port deactivate my current line?"
+      ],
+      "defaultResolutions": [
+        "resolved_guidance"
+      ]
+    },
+    {
+      "id": "request_store_pickup",
+      "label": "Request store pickup",
+      "category": "orders",
+      "description": "Customer asks to convert a shipped or pending order to in-store pickup, or to pick up a replacement device at a retail store.",
+      "examples": [
+        "Can I pick up the delayed phone at a Verizon store?",
+        "Change my shipment to store pickup",
+        "Can I get the same device in-store and send the shipping one back?"
+      ],
+      "defaultResolutions": [
+        "denied_with_workaround",
+        "resolved_action"
+      ]
+    }
+  ]
+}

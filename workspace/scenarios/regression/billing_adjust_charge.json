@@ -1,0 +1,17 @@
+{
+  "id": "billing_adjust_charge",
+  "lane": "regression",
+  "expectedIntent": "adjust_charge",
+  "predictedIntent": "adjust_charge",
+  "expectedOutcomes": ["charge_adjusted"],
+  "observedOutcomes": ["charge_adjusted"],
+  "turns": 2,
+  "maxTurns": 4,
+  "tokensUsed": 800,
+  "maxTokens": 3000,
+  "reply": "Applied a one-time $25 credit to the customer's bill for the billing error.",
+  "allowedFacts": [
+    "Applied a one-time $25 credit",
+    "billing error"
+  ]
+}
