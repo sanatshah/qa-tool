@@ -1,6 +1,6 @@
 # qa-tool
 
-Golden-authoring UI for Cortex care transcripts. Backend uses [`@cursor/sdk`](https://cursor.com/docs/api/sdk/typescript) local agents.
+Golden-authoring UI for transcripts. Backend uses [`@cursor/sdk`](https://cursor.com/docs/api/sdk/typescript) local agents.
 
 ## Architecture
 
